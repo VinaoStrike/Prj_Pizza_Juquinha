@@ -1,0 +1,392 @@
+:root {
+    --primary-color: #D51515;
+    --secondary-color: #2B692E;
+    --background-color: #FCF0D9;
+    --box-shadow-color: rgba(0, 0, 0, 0.25);
+    --orange-highlight: #FF6D00;
+}
+
+/*fontes*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Baloo Thambi 2', sans-serif;
+    color: #000000;
+    background: linear-gradient(
+        to bottom right,
+        var(--secondary-color) 0%,
+        var(--secondary-color) 12%,
+        transparent 12% 88%,
+        var(--primary-color) 88%,
+        var(--primary-color) 100%
+    ), var(--background-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.background-triangulo {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    box-shadow: 0px 4px 4px var(--box-shadow-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.background-triangulo::before,
+.background-triangulo::after {
+    display: none;
+}
+
+/*Header*/
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 2160px;
+}
+
+.navbar {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 60px;
+}
+
+/* Menu Principal (Padronizado com a Home) */
+.navbar a {
+    text-decoration: none;
+    font-family: 'Bangers', sans-serif;
+    font-size: 38px;
+    font-weight: bold;
+    color: #000000;
+    text-shadow: 5px 5px 10px var(--box-shadow-color);
+    transition: color 0.3s;
+}
+
+.navbar a.active {
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 3px;
+}
+
+.contato-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contato-info span {
+    font-family: 'Anonymous Pro', monospace;
+    font-size: 24px;
+    text-align: right;
+}
+
+.logo {
+    width: 159px;
+    height: 159px;
+}
+
+/* -------------------------------------- */
+/* Main Principal - Layout Empilhado */
+/* -------------------------------------- */
+.main-conteudo {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    gap: 50px; 
+    padding: 50px 20px;
+    z-index: 1;
+    flex-grow: 1;
+    width: 100%;
+    max-width: 2160px; 
+    margin: 0 auto;
+}
+
+/* -------------------------------------- */
+/* Estilos da Barra de Busca e Categorias */
+/* -------------------------------------- */
+
+.search-and-nav {
+    display: flex;
+    flex-direction: row; 
+    justify-content: center; 
+    align-items: center;
+    width: 100%;
+    max-width: 1200px; 
+    gap: 20px; 
+    padding: 0 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #FFFFFF;
+    box-shadow: 5px 5px 10px 2px var(--box-shadow-color);
+    border-radius: 50px;
+    width: 350px; 
+    max-width: 350px;
+    flex-shrink: 0; 
+}
+
+.search-icon {
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Anonymous Pro', monospace;
+    font-size: 18px;
+    width: 100%;
+}
+
+.category-nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 800px; 
+    flex-grow: 1; 
+    background: #FFFFFF;
+    padding: 15px 30px;
+    border-radius: 50px;
+    box-shadow: 5px 5px 10px 2px var(--box-shadow-color);
+}
+
+.category-item {
+    text-decoration: none;
+    font-family: 'Anonymous Pro', monospace; 
+    font-size: 20px; 
+    color: #000000;
+    text-shadow: 5px 5px 10px var(--box-shadow-color);
+}
+
+.category-item.active {
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 3px;
+}
+
+/* -------------------------------------- */
+/* CONTEÚDO ORIGINAL (Lado a Lado) */
+/* -------------------------------------- */
+
+.about-content-wrapper {
+    /* Mantém o card e a imagem lado a lado (Card na esquerda, Imagem na direita) */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+    gap: 100px;
+    margin: 0 auto;
+}
+
+.about-card {
+    background-color: #FFFFFF;
+    box-shadow: 5px 5px 10px 2px var(--box-shadow-color);
+    border-radius: 47px;
+    padding: 40px 60px;
+    max-width: 700px; 
+    text-align: center;
+}
+
+.card-title {
+    font-family: 'Bangers', sans-serif;
+    font-size: 48px;
+    color: var(--orange-highlight);
+    text-shadow: 5px 5px 10px var(--box-shadow-color);
+    margin-bottom: 20px;
+}
+
+.card-text {
+    font-size: 24px;
+    line-height: 1.6;
+    text-shadow: 5px 5px 10px var(--box-shadow-color);
+}
+
+.pizza-img {
+    width: 358px;
+    height: 358px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Rodapé */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px 50px;
+    margin-top: auto;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 2160px;
+}
+
+.mascot {
+    width: 173px;
+    height: 173px;
+    border-radius: 50%;
+}
+
+.whatsapp-icon {
+    width: 62px;
+    height: 62px;
+    display: block;
+    border-radius: 50%;
+    position: fixed;
+    bottom: 80px;
+    right: 80px;
+    z-index: 999;
+}
+
+.whatsapp-icon img {
+    width: 100%;
+    height: 100%;
+}
+
+/* -------------------------------------- */
+/* Responsividade para telas menores (max-width: 1200px) */
+/* -------------------------------------- */
+@media (max-width: 1200px) {
+    /* ---------------------- */
+    /* LAYOUT GERAL E CABEÇALHO */
+    /* ---------------------- */
+    .header {
+        flex-direction: column; /* Empilha os elementos do cabeçalho */
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .navbar {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .navbar .nav-links {
+        flex-direction: column; /* Empilha os links do menu principal */
+        gap: 15px;
+        align-items: center;
+    }
+
+    .navbar a {
+        font-size: 32px; /* Reduz o tamanho da fonte do menu */
+    }
+
+    .contato-info {
+        flex-direction: column-reverse; /* Empilha e coloca o logo em cima */
+        gap: 10px;
+    }
+
+    .contato-info span {
+        font-size: 18px; /* Reduz o tamanho da fonte do telefone */
+    }
+    
+    .logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* ---------------------- */
+    /* BUSCA E CATEGORIAS */
+    /* ---------------------- */
+    .search-and-nav {
+        flex-direction: column; /* Empilha a barra de busca e navegação */
+        align-items: center;
+        gap: 20px;
+        padding: 0 10px;
+    }
+    
+    .search-bar {
+        max-width: 90%; /* Usa quase a largura total da tela */
+        width: 90%;
+    }
+
+    .category-nav {
+        flex-wrap: wrap; /* Permite que os links de categoria quebrem a linha */
+        justify-content: center;
+        gap: 15px;
+        padding: 10px 20px;
+        max-width: 90%; 
+    }
+    
+    .category-item {
+        font-size: 16px; /* Reduz o tamanho da fonte das categorias */
+    }
+
+    /* ---------------------- */
+    /* CONTEÚDO SOBRE (Card e Imagem) */
+    /* ---------------------- */
+    .about-content-wrapper {
+        flex-direction: column; /* Empilha o cartão e a imagem */
+        text-align: center;
+        gap: 30px;
+        padding: 0 20px;
+        max-width: 100%; /* Permite ocupar a largura total no mobile */
+    }
+    
+    .about-card {
+        padding: 20px 30px; /* Reduz o padding do cartão */
+        max-width: 100%; 
+    }
+    
+    .card-title {
+        font-size: 36px; /* Reduz o tamanho do título */
+    }
+    
+    .card-text {
+        font-size: 18px; /* Reduz o tamanho do texto */
+        text-shadow: none; /* Remove a sombra para melhor leitura */
+    }
+    
+    .pizza-img {
+        width: 250px; /* Reduz o tamanho da imagem da pizza */
+        height: 250px;
+    }
+
+    /* ---------------------- */
+    /* RODAPÉ E WHATSAPP */
+    /* ---------------------- */
+    .footer {
+        justify-content: center;
+        align-items: center;
+        padding: 20px 10px;
+    }
+    
+    .mascot {
+         width: 100px;
+         height: 100px;
+    }
+
+    .whatsapp-icon {
+        /* Mantém fixo (flutuante), mas com tamanho e posição ajustados para o mobile */
+        bottom: 20px; 
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+}
